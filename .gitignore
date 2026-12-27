@@ -24,3 +24,6 @@ reports/
 
 # Local archive (not published)
 archive/
+
+# Real-world datasets (download separately)
+data/real_world/

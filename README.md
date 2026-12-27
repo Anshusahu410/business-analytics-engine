@@ -2,20 +2,41 @@
 
 A Python-based business analytics engine that automates data ingestion, transformation, validation, financial performance calculations, AI-assisted business analysis, and report generation.
 
-The project supports multiple data sources, including MySQL, CSV, and Excel, and generates structured business performance reports using Python and Pandas. It also integrates Google's Gemini AI to interpret calculated business metrics and provide meaningful business insights.
+The project supports two analytical workflows:
+
+1. **Business Analytics:** Analyse business performance using MySQL, CSV, or Excel data.
+2. **Online Retail Analytics:** Analyse real-world retail transactions, monthly performance, product performance, customer value, and purchase frequency.
+
+Built using Python, Pandas, SQLAlchemy, and Google's Gemini API, this project demonstrates practical data analytics, software engineering, automated testing, and AI-assisted business intelligence.
 
 ---
 
 ## Key Features
 
-- **Multiple Data Sources:** Import business data from MySQL, CSV, and Excel files.
-- **Data Transformation:** Convert raw transaction-level data into category-level business summaries.
-- **Data Validation:** Check data quality and validate required columns and values before analysis.
-- **Business Metrics:** Calculate revenue, total cost, gross profit, gross profit margin, total units sold, and product counts.
-- **AI-Powered Analysis:** Use Google Gemini AI to interpret calculated business metrics and generate business insights.
-- **Automated Reporting:** Generate CSV and TXT reports containing business performance results.
-- **Error Handling:** Handle database, data validation, AI analysis, and reporting errors gracefully.
-- **Automated Testing:** Use Pytest to test application modules and verify functionality.
+### Business Analytics
+- Multiple data sources: MySQL, CSV, and Excel.
+- Data ingestion and transformation.
+- Data quality validation.
+- Revenue, cost, gross profit, and gross profit margin calculations.
+- AI-assisted business analysis using Google Gemini.
+- Automated CSV and TXT report generation.
+- Database connection management and error handling.
+
+### Online Retail Analytics
+- Real-world transaction analysis using the UCI Online Retail dataset.
+- Data cleaning and transaction classification.
+- Monthly revenue and sales performance.
+- Product-level revenue, sales volume, and contribution analysis.
+- Customer-level purchasing behaviour.
+- Customer value segmentation.
+- Purchase frequency segmentation.
+- Automated export of five analytical CSV reports.
+
+### Engineering and Reliability
+- Modular Python architecture.
+- Logging and exception handling.
+- Automated testing with Pytest.
+- Unit tests for business logic, validation, reporting, and pipeline execution.
 
 ---
 
@@ -25,11 +46,12 @@ The project supports multiple data sources, including MySQL, CSV, and Excel, and
 |---|---|
 | Python | Core application development |
 | Pandas | Data processing and analysis |
+| NumPy | Numerical operations |
 | MySQL | Relational database |
 | SQLAlchemy | Database connectivity |
 | PyMySQL | MySQL driver |
 | OpenPyXL | Excel file handling |
-| Google Gemini API | AI-powered business interpretation |
+| Google Gemini API | AI-assisted business interpretation |
 | Python-dotenv | Environment variable management |
 | Pytest | Automated testing |
 | Pytest-cov | Test coverage measurement |
@@ -38,68 +60,29 @@ The project supports multiple data sources, including MySQL, CSV, and Excel, and
 
 ## System Architecture
 
-The application follows a modular architecture in which each module performs a specific responsibility.
+The application uses a modular architecture with two independent execution modes.
 
-### Application Workflow
+### 1. Business Analytics Workflow
 
-1. Select the data source: MySQL, CSV, or Excel.
-2. Ingest data from the selected source.
-3. Transform raw transaction data into category-level summaries when required.
-4. Validate the ingested and transformed data.
-5. Calculate overall business performance metrics.
-6. Send calculated metrics to Gemini AI for business interpretation.
-7. Generate CSV and TXT reports.
-8. Handle errors without unnecessarily interrupting the reporting workflow.
+1. Select a data source: MySQL, CSV, or Excel.
+2. Ingest business data.
+3. Transform transaction-level data when required.
+4. Validate data quality.
+5. Calculate business performance metrics.
+6. Generate AI-assisted business interpretation when available.
+7. Export CSV and TXT reports.
 
-### Architecture Diagram
+### 2. Online Retail Analytics Workflow
 
-```text
-                 BUSINESS ANALYTICS ENGINE
-                           |
-                           v
-                  Select Data Source
-                           |
-              +------------+------------+
-              |            |            |
-              v            v            v
-            MySQL         CSV          Excel
-              |            |            |
-              +------------+------------+
-                           |
-                           v
-                     Data Ingestion
-                           |
-                           v
-                  Data Transformation
-                           |
-                           v
-                    Data Validation
-                           |
-                           v
-                Business Metrics Engine
-                           |
-                           v
-                  Overall Performance
-                           |
-                           v
-                     Gemini AI
-                  Business Analysis
-                           |
-                           v
-                   Report Generation
-                           |
-                    +------+------+
-                    |             |
-                    v             v
-                  CSV           TXT
-                    |             |
-                    +------+------+
-                           |
-                           v
-                    Final Reports
-```
+1. Load the prepared Online Retail dataset.
+2. Validate transaction data.
+3. Calculate monthly performance.
+4. Calculate product performance.
+5. Calculate customer performance.
+6. Segment customers by value and purchase frequency.
+7. Export analytical reports.
 
-**Important:** Financial metrics are calculated by Python, not by AI. Gemini receives the calculated results and provides business interpretation and insights.
+**Important:** Financial calculations are performed programmatically. AI is used for interpretation, not as a replacement for calculated metrics.
 
 ---
 
@@ -107,45 +90,58 @@ The application follows a modular architecture in which each module performs a s
 
 ```text
 business-analytics-engine/
-|
-|-- data/
-|   |-- sales.csv
-|   |-- sales.xlsx
-|
-|-- examples/
-|   |-- create_sales_csv.py
-|   |-- create_sales_excel.py
-|   |-- gemini_api_demo.py
-|   |-- gemini_business_analysis.py
-|   |-- manual_ingestion_demo.py
-|   |-- manual_ingestion_errors.py
-|   |-- read_Sales.py
-|   |-- read_sales_excel.py
-|
-|-- tests/
-|   |-- test_ai_analysis.py
-|   |-- test_business_metrics.py
-|   |-- test_data_ingestion.py
-|   |-- test_data_source_selection.py
-|   |-- test_database.py
-|   |-- test_file_transformation.py
-|   |-- test_main.py
-|   |-- test_reporting.py
-|   |-- test_validation.py
-|
-|-- ai_analysis.py
-|-- business_metrics.py
-|-- config.py
-|-- data_ingestion.py
-|-- database.py
-|-- main.py
-|-- reporting.py
-|-- validation.py
-|
-|-- .gitignore
-|-- README.md
-|-- requirements.txt
+│
+├── archive/
+│
+├── data/
+│   ├── sales.csv
+│   ├── sales.xlsx
+│   └── real_world/
+│       ├── Online_Retail.xlsx
+│       ├── clean_transactions.csv
+│       ├── analysis_ready_sales.csv
+│       └── exports/
+│
+├── examples/
+│
+├── reports/
+│
+├── tests/
+│   ├── test_ai_analysis.py
+│   ├── test_business_metrics.py
+│   ├── test_cli.py
+│   ├── test_database.py
+│   ├── test_data_ingestion.py
+│   ├── test_data_source_selection.py
+│   ├── test_file_transformation.py
+│   ├── test_main.py
+│   ├── test_reporting.py
+│   ├── test_retail_analysis.py
+│   ├── test_retail_pipeline.py
+│   ├── test_retail_reporting.py
+│   ├── test_retail_validation.py
+│   └── test_validation.py
+│
+├── ai_analysis.py
+├── business_metrics.py
+├── cli.py
+├── config.py
+├── database.py
+├── data_ingestion.py
+├── main.py
+├── reporting.py
+├── retail_analysis.py
+├── retail_pipeline.py
+├── retail_reporting.py
+├── retail_validation.py
+├── validation.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
+
+*Note: The actual dataset, generated exports, environment variables, and other local files are excluded from version control where appropriate.*
 
 ---
 
@@ -154,11 +150,9 @@ business-analytics-engine/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/business-analytics-engine.git
+git clone https://github.com/Anshusahu410/business-analytics-engine.git
 cd business-analytics-engine
 ```
-
-Replace `your-username` with your GitHub username after publishing the repository.
 
 ### 2. Create a Virtual Environment
 
@@ -166,18 +160,10 @@ Replace `your-username` with your GitHub username after publishing the repositor
 python -m venv venv
 ```
 
-Activate the environment:
-
-**Windows PowerShell:**
+Activate it using Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
-```
-
-**Windows Command Prompt:**
-
-```cmd
-venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
@@ -190,12 +176,12 @@ pip install -r requirements.txt
 
 ## Environment Configuration
 
-Create a `.env` file in the project's root directory.
+Create a `.env` file in the project root.
 
-Add the following configuration:
+Example configuration:
 
 ```env
-DATA_SOURCE=mysql
+DATA_SOURCE=excel
 
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3307
@@ -206,13 +192,11 @@ MYSQL_PASSWORD=your_mysql_password
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace the placeholder values with your actual credentials.
-
-### Configuration Details
+Replace the placeholder values with your own credentials.
 
 | Variable | Description |
 |---|---|
-| `DATA_SOURCE` | Selects the data source: mysql, csv, or excel |
+| `DATA_SOURCE` | Business workflow data source: mysql, csv, or excel |
 | `MYSQL_HOST` | MySQL server hostname |
 | `MYSQL_PORT` | MySQL server port |
 | `MYSQL_USER` | MySQL username |
@@ -220,94 +204,226 @@ Replace the placeholder values with your actual credentials.
 | `MYSQL_PASSWORD` | MySQL password |
 | `GEMINI_API_KEY` | Google Gemini API key |
 
-**Note:**
-- MySQL credentials are required only when `DATA_SOURCE=mysql`.
-- CSV and Excel modes do not require MySQL credentials.
-- A Gemini API key is required for AI-assisted analysis.
-- Never upload your `.env` file or API keys to GitHub.
+**Security:** Never commit `.env`, database passwords, or API keys to GitHub.
 
 ---
 
 ## Running the Application
 
-After configuring the environment variables and installing the dependencies, execute:
+The application supports two execution modes.
+
+### Business Analytics Mode
+
+Run the default workflow:
 
 ```bash
 python main.py
 ```
 
-The application will follow the configured data source, process the business data, calculate performance metrics, perform AI-assisted analysis, and generate reports.
+Or explicitly select business mode:
+
+```bash
+python main.py --mode business
+```
+
+The application uses the configured data source and generates business performance reports.
+
+### Online Retail Analytics Mode
+
+```bash
+python main.py --mode retail
+```
+
+This executes the Online Retail analysis pipeline.
+
+The prepared dataset is expected at:
+
+```text
+data/real_world/analysis_ready_sales.csv
+```
+
+The raw dataset and prepared files are not included in the Git repository. Obtain the dataset from the UCI Machine Learning Repository and follow the project's data preparation workflow before running retail mode.
+
+### Command-Line Help
+
+```bash
+python main.py --help
+```
+
+---
+
+## Real-World Case Study: Online Retail Analytics
+
+### Dataset
+
+**Source:** UCI Machine Learning Repository – Online Retail Dataset.
+
+The dataset contains transactions from a UK-based online retailer between December 2010 and December 2011.
+
+It includes transaction details such as:
+
+- Invoice number
+- Product code
+- Product description
+- Quantity
+- Invoice date
+- Unit price
+- Customer ID
+- Country
+
+### Data Preparation
+
+The retail analysis uses a prepared dataset containing valid, positive-quantity, positive-price regular merchandise transactions.
+
+The prepared analytical dataset contains:
+
+| Metric | Result |
+|---|---:|
+| Records analysed | 527,937 |
+| Total units sold | 5,577,282 |
+| Total revenue | £10,290,297.53 |
+| Total invoices | 19,779 |
+| Identified customers | 4,334 |
+
+### Monthly Performance Analysis
+
+The monthly analysis calculates:
+
+- Monthly revenue
+- Units sold
+- Number of invoices
+- Identified customers
+- Products sold
+- Average order value
+- Revenue per unit
+- Month-over-month revenue growth
+
+### Product Performance Analysis
+
+The product analysis calculates:
+
+- Total revenue by product
+- Units sold
+- Number of orders
+- Average selling price
+- Revenue contribution percentage
+- Product revenue ranking
+
+### Customer Performance Analysis
+
+Customer analysis includes:
+
+- Total customer revenue
+- Number of orders
+- Units purchased
+- First and last purchase dates
+- Average order value
+- Customer recency
+- Repeat versus one-time purchasing behaviour
+- Revenue ranking
+
+### Customer Value Segmentation
+
+Customers are classified using their revenue ranking.
+
+| Segment | Customers | Revenue Share |
+|---|---:|---:|
+| High Value | 433 | 61.31% |
+| Medium Value | 1,734 | 30.82% |
+| Low Value | 2,167 | 7.87% |
+
+**Business insight:** The top 10% of identified customers contribute approximately 61.31% of identified-customer revenue. Customer retention and loyalty strategies may therefore deserve particular attention.
+
+### Purchase Frequency Segmentation
+
+| Segment | Customers | Revenue Share |
+|---|---:|---:|
+| One-Time | 1,505 | 7.18% |
+| Occasional | 1,964 | 26.74% |
+| Regular | 771 | 35.96% |
+| Frequent | 94 | 30.12% |
+
+**Business insight:** Although frequent customers represent a relatively small group, they contribute approximately 30.12% of identified-customer revenue.
+
+### Generated Retail Reports
+
+The retail pipeline generates five CSV files in:
+
+```text
+data/real_world/exports/
+```
+
+| Report | Contents |
+|---|---|
+| `retail_monthly_performance.csv` | Monthly sales performance |
+| `retail_product_performance.csv` | Product-level performance |
+| `retail_customer_performance.csv` | Customer-level analytics |
+| `retail_customer_value_summary.csv` | Customer value segments |
+| `retail_customer_frequency_summary.csv` | Purchase frequency segments |
+
+---
+
+## Analytical Considerations and Limitations
+
+- The dataset is historical and should not be interpreted as a representation of current retail performance.
+- December 2011 contains only partial-month data, so its figures should not be compared with complete months without adjustment.
+- CustomerID is missing in 131,464 transactions. These transactions remain in overall sales analysis but are excluded from customer-level segmentation.
+- Customer-level analysis covers identified customers only.
+- The customer value and frequency segments are exploratory, rank-based classifications rather than universal industry standards.
+- Repeat purchasing refers to the observed historical period, not formal cohort retention.
+- The dataset does not contain product cost information. Therefore, gross profit and gross profit margin cannot be calculated for this retail case study.
 
 ---
 
 ## Business Metrics
 
-The analytics engine calculates important business performance indicators, including:
+The original business analytics workflow calculates:
 
-| Metric | Description |
+| Metric | Formula |
 |---|---|
-| Total Products | Number of distinct products |
-| Total Units | Total quantity of products sold |
 | Total Revenue | Sum of sales revenue |
 | Total Cost | Sum of product costs |
-| Gross Profit | Revenue minus total cost |
-| Gross Profit Margin | Gross profit as a percentage of revenue |
+| Gross Profit | Revenue − Total Cost |
+| Gross Profit Margin | (Gross Profit / Revenue) × 100 |
+| Total Units | Sum of quantities sold |
+| Total Products | Count of distinct products |
 
-**Formulas:**
-
-Gross Profit:
-
-```text
-Gross Profit = Total Revenue - Total Cost
-```
-
-Gross Profit Margin:
-
-```text
-Gross Profit Margin = (Gross Profit / Total Revenue) * 100
-```
-
-These financial calculations are performed programmatically to ensure consistency and accuracy.
+These metrics are calculated programmatically to ensure consistency and accuracy.
 
 ---
 
 ## AI-Powered Business Analysis
 
-The project integrates Google's Gemini API to generate business insights from calculated performance metrics.
+The project integrates Google's Gemini API to interpret calculated business metrics.
 
-The AI analysis can help interpret:
+AI-assisted analysis can help identify:
 
-- Overall business performance.
-- Revenue and profitability trends.
-- Category-level performance.
-- Potential business risks.
-- Areas that may require management attention.
-- Opportunities for business improvement.
+- Overall business performance
+- Revenue and profitability trends
+- Category-level performance
+- Potential business risks
+- Areas requiring management attention
+- Opportunities for improvement
 
-The AI component is designed to interpret existing calculations rather than independently calculate financial metrics.
+The AI component interprets existing calculations rather than independently calculating financial metrics.
 
-If AI analysis fails, the application is designed to handle the error gracefully so that the remaining reporting workflow can continue.
+If AI analysis fails, the application is designed to continue the remaining reporting workflow where possible.
 
 ---
 
 ## Automated Reporting
 
-The reporting module generates structured output files containing business performance information.
+The business workflow generates CSV and TXT reports in the `reports/` directory.
 
-Supported report formats:
+The retail workflow generates five analytical CSV reports in `data/real_world/exports/`.
 
-- **CSV:** Structured data for further analysis in Excel, Pandas, or Power BI.
-- **TXT:** Readable business performance summaries and AI-generated insights.
-
-Generated reports are stored in the `reports/` directory.
-
-This directory contains application-generated files and is excluded from Git tracking.
+These outputs can be used for further analysis in Excel, Pandas, or Power BI.
 
 ---
 
 ## Testing
 
-The project uses Pytest for automated testing.
+The project uses Pytest to validate application functionality.
 
 ### Run the Complete Test Suite
 
@@ -321,40 +437,38 @@ python -m pytest -v
 python -m pytest --cov=. --cov-report=term-missing
 ```
 
-### Test Coverage
-
-The test suite contains 36 automated tests covering:
-
-- Database operations
-- Data ingestion
-- Data transformation
-- Data source selection
-- Data validation
-- Business metrics calculations
-- AI analysis
-- Report generation
-- Application workflow
-
 ### Latest Test Results
 
-- **Tests passed:** 36
-- **Overall code coverage:** 98%
+| Metric | Result |
+|---|---:|
+| Total tests | 71 |
+| Passed | 71 |
+| Failed | 0 |
 
-The test suite helps verify the reliability of individual modules and the overall application workflow.
+The test suite covers:
+
+- Database operations
+- Data ingestion and transformation
+- Data source selection
+- Business metrics
+- Data validation
+- AI analysis
+- Reporting
+- Retail analysis
+- Customer segmentation
+- Retail pipeline execution
 
 ---
 
 ## Future Improvements
 
-Potential enhancements for future versions include:
-
-- Interactive business dashboards using Power BI.
+- Interactive Power BI dashboards.
 - Advanced SQL-based business analytics.
 - Automated report scheduling.
-- More advanced AI-generated business recommendations.
+- AI-assisted analytical workflows.
 - Data visualization and trend analysis.
-- Support for additional data sources.
-- AI-assisted analytical workflows and automation.
+- Additional customer analytics and cohort analysis.
+- Integration of AI APIs into automated reporting workflows.
 
 ---
 
@@ -362,7 +476,9 @@ Potential enhancements for future versions include:
 
 **Anshu**
 
-A learning and portfolio project focused on Python, Data Analytics, database integration, business intelligence, and AI-powered automation.
+GitHub: [Anshusahu410](https://github.com/Anshusahu410)
+
+A learning and portfolio project focused on Python, Data Analytics, database integration, business intelligence, software testing, and AI-assisted automation.
 
 ---
 

@@ -1,4 +1,4 @@
-
+from cli import parse_arguments
 import logging
 import config
 
@@ -173,6 +173,16 @@ def main():
 
 
 # APPLICATION ENTRY POINT
+
 if __name__ == "__main__":
 
-    main()
+    args = parse_arguments()
+
+    if args.mode == "business":
+        main()
+
+    elif args.mode == "retail":
+
+        from retail_pipeline import run_retail_pipeline
+
+        run_retail_pipeline()
