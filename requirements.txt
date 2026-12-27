@@ -1,0 +1,9 @@
+
+pandas
+SQLAlchemy
+PyMySQL
+python-dotenv
+google-genai
+openpyxl
+pytest
+pytest-cov
